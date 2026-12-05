@@ -1,6 +1,8 @@
 ---
 import SkillCard from "./SkillCard.astro";
 import { skillCategories } from "../data/skills";
+import CertificateCard from "../components/CertificateCard.astro";
+import { certificates } from "../data/certificates";
 ---
 
 <section
@@ -42,42 +44,17 @@ import { skillCategories } from "../data/skills";
 
     </div>
 
-    <!-- Certification -->
-    <div class="mt-10 flex flex-col gap-5 rounded-xl border border-photon-cyan/15 bg-photon-cyan/5 p-6 sm:flex-row sm:items-center">
+    <!-- Education & Certifications -->
+    <div class="mt-12">
 
-      <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-photon-cyan/10 text-photon-cyan">
+      <h3 class="mb-6 text-2xl">
+        Education & Certifications
+      </h3>
 
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="28"
-          height="28"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m2 10 10-5 10 5-10 5z" />
-          <path d="M6 12v5c4 3 8 3 12 0v-5" />
-          <path d="M22 10v7" />
-        </svg>
-
-      </div>
-
-      <div>
-        <p class="mb-1 font-mono text-xs uppercase tracking-widest text-photon-cyan">
-          Education & Certification
-        </p>
-
-        <h3 class="mb-1 text-lg">
-          Google Data Analytics Professional Certificate
-        </h3>
-
-        <p class="text-sm text-lunar-silver">
-          Merit America · Data Analytics
-        </p>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {certificates.map((certificate) => (
+          <CertificateCard certificate={certificate} />
+        ))}
       </div>
 
     </div>

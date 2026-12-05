@@ -1,0 +1,132 @@
+---
+import type { Certificate } from "../data/certificates";
+
+interface Props {
+  certificate: Certificate;
+}
+
+const { certificate } = Astro.props;
+---
+
+<article class="rounded-xl border border-photon-cyan/15 bg-photon-cyan/5 p-6">
+
+  <div class="flex items-center gap-4">
+
+    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-photon-cyan/10 text-photon-cyan">
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="8" r="6" />
+        <path d="m8 13-2 9 6-4 6 4-2-9" />
+      </svg>
+    </div>
+
+    <div>
+      <h3 class="text-lg">{certificate.title}</h3>
+
+      <p class="mt-1 text-sm text-lunar-silver">
+        {certificate.issuer} · {certificate.program}
+      </p>
+    </div>
+
+  </div>
+
+  <div class="mt-6 flex flex-wrap gap-3">
+
+    <button
+      type="button"
+      data-certificate-open={certificate.id}
+      class="cursor-pointer rounded-lg bg-cosmic-violet px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orbital-blue"
+    >
+      View Certificate
+    </button>
+
+    {certificate.verificationUrl && (
+      <a
+        href={certificate.verificationUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-lg border border-white/20 px-5 py-2.5 text-sm transition-colors hover:border-photon-cyan hover:text-photon-cyan"
+      >
+        Verify Credential ↗
+      </a>
+    )}
+
+  </div>
+
+</article>
+
+<dialog
+  id={`certificate-${certificate.id}`}
+  aria-labelledby={`title-${certificate.id}`}
+  class="fixed inset-0 m-auto w-[95vw] max-w-5xl overflow-hidden rounded-xl border border-white/10 bg-nebula-navy p-0 text-starlight backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+>
+
+  <div class="flex items-center justify-between gap-4 border-b border-white/10 p-5">
+
+    <h3 id={`title-${certificate.id}`} class="text-lg">
+      {certificate.title}
+    </h3>
+
+    <form method="dialog">
+      <button
+        aria-label="Close certificate"
+        class="cursor-pointer rounded-lg px-3 py-2 text-xl text-lunar-silver hover:bg-white/10 hover:text-white"
+      >
+        ✕
+      </button>
+    </form>
+
+  </div>
+
+  <iframe
+    src={certificate.file}
+    title={certificate.title}
+    loading="lazy"
+    class="h-[65vh] w-full bg-white"
+  ></iframe>
+
+  <div class="flex flex-wrap justify-end gap-3 border-t border-white/10 p-4">
+
+    <a
+      href={certificate.file}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="rounded-lg border border-white/20 px-4 py-2 text-sm hover:text-photon-cyan"
+    >
+      Open PDF ↗
+    </a>
+
+    <a
+      href={certificate.file}
+      download
+      class="rounded-lg bg-cosmic-violet px-4 py-2 text-sm font-semibold text-white hover:bg-orbital-blue"
+    >
+      Download PDF ↓
+    </a>
+
+  </div>
+
+</dialog>
+
+<script>
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-certificate-open]")
+    .forEach((button) => {
+      button.addEventListener("click", () => {
+        const id = button.dataset.certificateOpen;
+
+        const dialog = document.getElementById(
+          `certificate-${id}`
+        ) as HTMLDialogElement | null;
+
+        dialog?.showModal();
+      });
+    });
+</script>
