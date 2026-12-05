@@ -1,6 +1,7 @@
 ---
 import "../../styles/global.css";
 import Navbar from "../Navbar.astro";
+import Footer from "../Footer.astro";
 
 interface Props {
   title?: string;
@@ -30,5 +31,6 @@ const {
     <main class="flex-1">
       <slot />
     </main>
+    <Footer />
   </body>
 </html>
