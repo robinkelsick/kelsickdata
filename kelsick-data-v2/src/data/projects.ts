@@ -9,6 +9,12 @@ export interface Project {
   status: "planned" | "in-progress" | "completed";
   featured: boolean;
   href: string | null;
+  overview?: string;
+  objectives?: string[];
+  methodology?: string;
+  results?: string;
+  githubUrl?: string;
+  liveUrl?: string;
 }
 
 export const projects: Project[] = [
@@ -24,6 +30,15 @@ export const projects: Project[] = [
     status: "planned",
     featured: true,
     href: null,
+    overview:
+      "VesselWorks is a fictional water bottle manufacturing company used to simulate real-world manufacturing, order management, and shipping workflows.",
+
+    objectives: [
+      "Centralize order and package information.",
+      "Track manufacturing and shipping progress.",
+      "Improve multi-order consolidation.",
+      "Identify operational bottlenecks.",
+    ],
   },
   {
     id: "retail-intelligence",

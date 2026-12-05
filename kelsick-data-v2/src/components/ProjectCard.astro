@@ -70,21 +70,27 @@ const statusLabels = {
     </div>
 
     <!-- Card Footer -->
-    <div class="mt-auto border-t border-white/10 pt-4">
-      {project.href ? (
-        <a
-          href={project.href}
-          class="text-sm font-semibold text-photon-cyan hover:text-starlight"
-        >
-          View Project →
-        </a>
-      ) : (
-        <span class="flex items-center gap-2 font-mono text-xs text-lunar-silver">
-          <span class="h-2 w-2 rounded-full bg-[var(--project-accent)]"></span>
-          {statusLabels[project.status]}
-        </span>
-      )}
-    </div>
+    <div class="mt-auto flex items-center justify-between border-t border-white/10 pt-4">
+
+  <div class="flex items-center gap-2">
+    <span
+      class="h-2 w-2 rounded-full"
+      style={`background-color: ${project.accent}`}
+    ></span>
+
+    <span class="text-xs text-lunar-silver">
+      {statusLabels[project.status]}
+    </span>
+  </div>
+
+  <a
+    href={`/projects/${project.id}`}
+    class="text-sm font-medium text-photon-cyan transition-colors hover:text-starlight"
+  >
+    View Project →
+  </a>
+
+</div>
 
   </div>
 

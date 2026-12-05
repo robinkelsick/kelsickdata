@@ -1,0 +1,193 @@
+---
+import BaseLayout from "../../components/layouts/BaseLayout.astro";
+import { projects } from "../../data/projects";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+
+const statusLabels = {
+  planned: "Planned",
+  "in-progress": "In Progress",
+  completed: "Completed",
+};
+---
+
+<BaseLayout
+  title={project.title}
+  description={project.description}
+>
+
+  <!-- Project Header -->
+  <section
+    class="relative overflow-hidden border-b border-white/5 px-6 py-20"
+    style={`--project-accent: ${project.accent}`}
+  >
+
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[var(--project-accent)]/10 blur-[120px]"
+    ></div>
+
+    <div class="relative mx-auto max-w-5xl">
+
+      <a
+        href="/projects"
+        class="mb-10 inline-block text-sm text-lunar-silver transition-colors hover:text-photon-cyan"
+      >
+        ← All Projects
+      </a>
+
+      <div class="mb-5 flex flex-wrap items-center gap-3">
+
+        <span class="font-mono text-xs uppercase tracking-widest text-[var(--project-accent)]">
+          {project.category}
+        </span>
+
+        <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-lunar-silver">
+          {statusLabels[project.status]}
+        </span>
+
+      </div>
+
+      <h1 class="mb-6 text-5xl tracking-tight sm:text-7xl">
+        {project.title}
+      </h1>
+
+      <p class="max-w-3xl text-xl leading-relaxed text-lunar-silver">
+        {project.description}
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-2">
+
+        {project.technologies.map((technology) => (
+          <span class="rounded-md border border-white/10 bg-white/5 px-3 py-2 font-mono text-xs text-lunar-silver">
+            {technology}
+          </span>
+        ))}
+
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-4">
+
+        {project.githubUrl && (
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg border border-white/20 px-5 py-3 text-sm hover:border-photon-cyan"
+          >
+            View Source ↗
+          </a>
+        )}
+
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg bg-cosmic-violet px-5 py-3 text-sm font-semibold text-white hover:bg-orbital-blue"
+          >
+            Live Demo ↗
+          </a>
+        )}
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Project Content -->
+  <section class="px-6 py-16">
+
+    <div class="mx-auto max-w-5xl space-y-16">
+
+      {project.image && (
+        <img
+          src={project.image}
+          alt={`${project.title} preview`}
+          class="w-full rounded-xl border border-white/10"
+        />
+      )}
+
+      <div>
+        <h2 class="mb-5 text-3xl">Project Overview</h2>
+
+        <p class="text-lg leading-relaxed text-lunar-silver">
+          {project.overview ?? project.description}
+        </p>
+      </div>
+
+      {project.objectives?.length && (
+        <div>
+          <h2 class="mb-6 text-3xl">Objectives</h2>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+
+            {project.objectives.map((objective, index) => (
+              <div class="flex gap-4 rounded-xl border border-white/10 bg-nebula-navy/30 p-5">
+
+                <span class="font-mono text-photon-cyan">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+
+                <p class="text-lunar-silver">{objective}</p>
+
+              </div>
+            ))}
+
+          </div>
+        </div>
+      )}
+
+      {project.methodology && (
+        <div>
+          <h2 class="mb-5 text-3xl">Methodology</h2>
+
+          <p class="text-lg leading-relaxed text-lunar-silver">
+            {project.methodology}
+          </p>
+        </div>
+      )}
+
+      {project.results && (
+        <div>
+          <h2 class="mb-5 text-3xl">Results & Insights</h2>
+
+          <p class="text-lg leading-relaxed text-lunar-silver">
+            {project.results}
+          </p>
+        </div>
+      )}
+
+      {project.status !== "completed" && (
+        <div class="rounded-xl border border-photon-cyan/15 bg-photon-cyan/5 p-8">
+
+          <p class="mb-3 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+            Development Log
+          </p>
+
+          <h2 class="mb-3 text-2xl">
+            More to come.
+          </h2>
+
+          <p class="text-lunar-silver">
+            This project is not yet complete. Additional
+            details, screenshots, and results will be
+            published as development progresses.
+          </p>
+
+        </div>
+      )}
+
+    </div>
+
+  </section>
+
+</BaseLayout>
