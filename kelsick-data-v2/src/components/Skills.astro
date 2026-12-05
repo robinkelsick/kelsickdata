@@ -1,0 +1,87 @@
+---
+import SkillCard from "./SkillCard.astro";
+import { skillCategories } from "../data/skills";
+---
+
+<section
+  id="skills"
+  class="relative overflow-hidden border-t border-white/5 bg-nebula-navy/10 px-6 py-24"
+>
+
+  <!-- Background Glow -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -left-48 top-1/2 h-96 w-96 rounded-full bg-cosmic-violet/10 blur-[120px]"
+  ></div>
+
+  <div class="relative mx-auto max-w-7xl">
+
+    <!-- Section Heading -->
+    <div class="mb-12">
+      <p class="mb-4 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+        02 / Technical Toolkit
+      </p>
+
+      <h2 class="mb-4 text-4xl tracking-tight sm:text-5xl">
+        Skills &
+        <span class="text-cosmic-gradient">Technology</span>
+      </h2>
+
+      <p class="max-w-xl text-lg text-lunar-silver">
+        The tools and technologies behind my work.
+        Always learning, always building.
+      </p>
+    </div>
+
+    <!-- Skills Grid -->
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+      {skillCategories.map((category) => (
+        <SkillCard category={category} />
+      ))}
+
+    </div>
+
+    <!-- Certification -->
+    <div class="mt-10 flex flex-col gap-5 rounded-xl border border-photon-cyan/15 bg-photon-cyan/5 p-6 sm:flex-row sm:items-center">
+
+      <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-photon-cyan/10 text-photon-cyan">
+
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m2 10 10-5 10 5-10 5z" />
+          <path d="M6 12v5c4 3 8 3 12 0v-5" />
+          <path d="M22 10v7" />
+        </svg>
+
+      </div>
+
+      <div>
+        <p class="mb-1 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+          Education & Certification
+        </p>
+
+        <h3 class="mb-1 text-lg">
+          Google Data Analytics Professional Certificate
+        </h3>
+
+        <p class="text-sm text-lunar-silver">
+          Merit America · Data Analytics
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
