@@ -1,0 +1,118 @@
+---
+---
+
+<section
+  id="contact"
+  class="border-t border-white/5 px-6 py-24"
+>
+  <div
+    class="relative mx-auto max-w-7xl overflow-hidden rounded-2xl border border-white/10 bg-nebula-navy/30 px-6 py-20 text-center sm:px-12"
+  >
+
+    <!-- Background Effects -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cosmic-violet/15 blur-[120px]"
+    ></div>
+
+    <div aria-hidden="true" class="orbital-system">
+      <div class="orbital-ring ring-one"></div>
+      <div class="orbital-ring ring-two"></div>
+      <div class="orbital-ring ring-three"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 mx-auto max-w-3xl">
+
+      <p class="mb-5 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+        04 / Establish Connection
+      </p>
+
+      <h2 class="mb-6 text-4xl tracking-tight sm:text-5xl lg:text-6xl">
+        Let's build something
+        <span class="block text-cosmic-gradient">
+          meaningful.
+        </span>
+      </h2>
+
+      <p class="mx-auto mb-10 max-w-xl text-lg leading-relaxed text-lunar-silver">
+        Open to opportunities in data analytics, technology,
+        and collaborative projects. Let's turn ideas into
+        solutions that make a difference.
+      </p>
+
+      <!-- Actions -->
+      <div class="flex flex-wrap justify-center gap-4">
+
+        <a
+          href="/contact"
+          class="rounded-lg bg-cosmic-violet px-7 py-3.5 font-semibold text-white transition-all hover:-translate-y-1 hover:bg-orbital-blue"
+        >
+          Get in Touch →
+        </a>
+
+        <button
+          type="button"
+          disabled
+          title="Résumé feature coming soon"
+          class="cursor-not-allowed rounded-lg border border-white/10 px-7 py-3.5 font-semibold text-lunar-silver opacity-60"
+        >
+          View Résumé
+        </button>
+
+      </div>
+
+      <!-- Availability -->
+      <div class="mt-8 flex items-center justify-center gap-2">
+
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-50"></span>
+          <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-400"></span>
+        </span>
+
+        <span class="font-mono text-xs text-lunar-silver">
+          Open to opportunities
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .orbital-system {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 900px;
+    height: 500px;
+    transform: translate(-50%, -50%) rotate(-15deg);
+    pointer-events: none;
+  }
+
+  .orbital-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(139, 61, 255, 0.15);
+    border-radius: 50%;
+  }
+
+  .ring-one {
+    width: 500px;
+    height: 180px;
+  }
+
+  .ring-two {
+    width: 700px;
+    height: 280px;
+  }
+
+  .ring-three {
+    width: 900px;
+    height: 380px;
+  }
+</style>
