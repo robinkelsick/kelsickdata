@@ -1,0 +1,66 @@
+---
+const links = [
+  { name: "Home", href: "/" },
+  { name: "Projects", href: "/projects" },
+  { name: "About", href: "/about" },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-white/10 bg-deep-space/90 backdrop-blur-xl">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+
+    <!-- Brand -->
+    <a href="/" aria-label="Kelsick Data Home">
+      <img
+        src="../branding/logo-horizontal.png"
+        alt="Kelsick Data"
+        class="h-10 w-auto"
+      />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <div class="hidden items-center gap-8 md:flex">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            "text-sm font-medium transition-colors hover:text-photon-cyan",
+            currentPath === link.href
+              ? "text-photon-cyan"
+              : "text-lunar-silver"
+          ]}
+        >
+          {link.name}
+        </a>
+      ))}
+
+      <a
+        href="/contact"
+        class="rounded-lg bg-cosmic-violet px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-orbital-blue"
+      >
+        Contact
+      </a>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <details class="relative md:hidden">
+      <summary class="cursor-pointer text-starlight">
+        Menu
+      </summary>
+
+      <div class="absolute right-0 mt-4 flex w-48 flex-col gap-4 rounded-lg border border-white/10 bg-nebula-navy p-5">
+        {links.map((link) => (
+          <a href={link.href} class="hover:text-photon-cyan">
+            {link.name}
+          </a>
+        ))}
+        <a href="/contact" class="text-photon-cyan">
+          Contact
+        </a>
+      </div>
+    </details>
+
+  </nav>
+</header>

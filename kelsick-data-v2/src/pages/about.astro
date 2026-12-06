@@ -1,0 +1,201 @@
+---
+import BaseLayout from "../components/layouts/BaseLayout.astro";
+import CertificateCard from "../components/CertificateCard.astro";
+import ContactCTA from "../components/ContactCTA.astro";
+import { profile } from "../data/profile";
+import { certificates } from "../data/certificates";
+---
+
+<BaseLayout
+  title="About"
+  description="Learn about my professional journey, education, interests, and career goals."
+>
+  <!-- Page Header -->
+  <section class="relative overflow-hidden border-b border-white/5 px-6 py-24">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-cosmic-violet/15 blur-[120px]"
+    ></div>
+
+    <div class="relative mx-auto max-w-7xl">
+      <p class="mb-4 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+        About / The Human Behind the Data
+      </p>
+
+      <h1 class="mb-6 text-5xl tracking-tight sm:text-7xl">
+        More than
+        <span class="text-cosmic-gradient">a dataset.</span>
+      </h1>
+
+      <p class="max-w-2xl text-xl leading-relaxed text-lunar-silver">
+        Data analyst. Technology enthusiast. Lifelong learner.
+      </p>
+    </div>
+  </section>
+
+  <!-- Biography -->
+  <section class="px-6 py-20">
+    <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
+      <div>
+        <p class="mb-4 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+          01 / Introduction
+        </p>
+
+        <h2 class="mb-6 text-4xl">Who I Am</h2>
+
+        <div class="space-y-5 text-lg leading-relaxed text-lunar-silver">
+          <p>{profile.introduction}</p>
+          <p>{profile.biography}</p>
+          <p>{profile.philosophy}</p>
+        </div>
+      </div>
+
+      <!-- Profile Summary -->
+      <div class="rounded-xl border border-white/10 bg-nebula-navy/40 p-8">
+        <p class="mb-6 font-mono text-sm text-photon-cyan">profile.json</p>
+
+        <dl class="space-y-5 font-mono text-sm">
+          <div>
+            <dt class="mb-1 text-cosmic-violet">name</dt>
+            <dd class="text-starlight">{profile.name}</dd>
+          </div>
+
+          <div>
+            <dt class="mb-1 text-cosmic-violet">profession</dt>
+            <dd class="text-starlight">{profile.title}</dd>
+          </div>
+
+          <div>
+            <dt class="mb-1 text-cosmic-violet">location</dt>
+            <dd class="text-starlight">{profile.location}</dd>
+          </div>
+
+          <div>
+            <dt class="mb-1 text-cosmic-violet">status</dt>
+            <dd class="text-photon-cyan">Always learning</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journey Timeline -->
+  <section class="border-t border-white/5 bg-nebula-navy/10 px-6 py-20">
+    <div class="mx-auto max-w-7xl">
+      <p class="mb-4 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+        02 / Professional Development
+      </p>
+
+      <h2 class="mb-12 text-4xl">
+        My <span class="text-cosmic-gradient">Journey</span>
+      </h2>
+
+      <div class="max-w-3xl">
+
+  {profile.journey.map((item, index) => (
+    <article class="grid grid-cols-[24px_minmax(0,1fr)] gap-5">
+
+      <!-- Timeline Marker -->
+      <div class="flex flex-col items-center">
+
+        <span
+          aria-hidden="true"
+          class="mt-1 h-3 w-3 shrink-0 rounded-full border-2 border-photon-cyan bg-deep-space"
+        ></span>
+
+        {index < profile.journey.length - 1 && (
+          <div class="w-px flex-1 bg-photon-cyan/20"></div>
+        )}
+
+      </div>
+
+      <!-- Timeline Content -->
+      <div class="pb-10">
+
+        <p class="mb-2 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+          {item.period}
+        </p>
+
+        <h3 class="mb-3 text-2xl">
+          {item.title}
+        </h3>
+
+        <p class="leading-relaxed text-lunar-silver">
+          {item.description}
+        </p>
+
+      </div>
+
+    </article>
+  ))}
+
+</div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="border-t border-white/5 px-6 py-20">
+    <div class="mx-auto max-w-7xl">
+      <p class="mb-4 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+        03 / Credentials
+      </p>
+
+      <h2 class="mb-10 text-4xl">Education & Certifications</h2>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {certificates.map((certificate) => (
+          <CertificateCard certificate={certificate} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Personal Interests -->
+  <section class="border-t border-white/5 bg-nebula-navy/10 px-6 py-20">
+    <div class="mx-auto max-w-7xl">
+      <p class="mb-4 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+        04 / Personal Interests
+      </p>
+
+      <h2 class="mb-10 text-4xl">
+        Beyond the
+        <span class="text-cosmic-gradient">Keyboard.</span>
+      </h2>
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {profile.interests.map((interest) => (
+          <article class="rounded-xl border border-white/10 bg-nebula-navy/30 p-6 transition-colors hover:border-photon-cyan/30">
+            <span aria-hidden="true" class="mb-4 block text-3xl">
+              {interest.icon}
+            </span>
+
+            <h3 class="mb-2 text-xl">{interest.title}</h3>
+
+            <p class="text-sm leading-relaxed text-lunar-silver">
+              {interest.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Career Goals -->
+  <section class="border-t border-white/5 px-6 py-20">
+    <div class="mx-auto max-w-7xl">
+      <p class="mb-4 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+        05 / The Future
+      </p>
+
+      <h2 class="mb-6 text-4xl">
+        Looking <span class="text-cosmic-gradient">Forward.</span>
+      </h2>
+
+      <p class="max-w-3xl text-lg leading-relaxed text-lunar-silver">
+        {profile.careerGoal}
+      </p>
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>

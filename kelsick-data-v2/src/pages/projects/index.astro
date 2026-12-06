@@ -1,0 +1,228 @@
+---
+import BaseLayout from "../../components/layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { projects } from "../../data/projects";
+
+const categories = [...new Set(projects.map((p) => p.category))].sort();
+---
+
+<BaseLayout
+  title="Projects"
+  description="Explore my data analytics, web development, and technology projects."
+>
+
+  <section class="relative overflow-hidden border-b border-white/5 px-6 pb-16 pt-24">
+
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-cosmic-violet/15 blur-[120px]"
+    ></div>
+
+    <div class="relative mx-auto max-w-7xl">
+
+      <p class="mb-4 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+        Portfolio / Project Directory
+      </p>
+
+      <h1 class="mb-6 text-5xl tracking-tight sm:text-6xl lg:text-7xl">
+        Explore My
+        <span class="text-cosmic-gradient">Projects.</span>
+      </h1>
+
+      <p class="max-w-2xl text-lg leading-relaxed text-lunar-silver">
+        A collection of experiments, insights, and solutions
+        across data analytics, web development, and technology.
+      </p>
+
+    </div>
+
+  </section>
+
+  <section class="px-6 py-12">
+
+    <div class="mx-auto max-w-7xl">
+
+      <!-- Search & Filters -->
+      <div class="mb-8 grid gap-4 rounded-xl border border-white/10 bg-nebula-navy/30 p-5 md:grid-cols-[2fr_1fr_1fr]">
+
+        <div>
+          <label
+            for="project-search"
+            class="mb-2 block font-mono text-xs text-lunar-silver"
+          >
+            Search
+          </label>
+
+          <input
+            id="project-search"
+            type="search"
+            placeholder="Search projects or technologies..."
+            class="w-full rounded-lg border border-white/10 bg-deep-space px-4 py-3 text-sm outline-none focus:border-photon-cyan"
+          />
+        </div>
+
+        <div>
+          <label
+            for="category-filter"
+            class="mb-2 block font-mono text-xs text-lunar-silver"
+          >
+            Category
+          </label>
+
+          <select
+            id="category-filter"
+            class="w-full rounded-lg border border-white/10 bg-deep-space px-4 py-3 text-sm outline-none focus:border-photon-cyan"
+          >
+            <option value="all">All categories</option>
+
+            {categories.map((category) => (
+              <option value={category}>{category}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label
+            for="status-filter"
+            class="mb-2 block font-mono text-xs text-lunar-silver"
+          >
+            Status
+          </label>
+
+          <select
+            id="status-filter"
+            class="w-full rounded-lg border border-white/10 bg-deep-space px-4 py-3 text-sm outline-none focus:border-photon-cyan"
+          >
+            <option value="all">All statuses</option>
+            <option value="planned">Planned</option>
+            <option value="in-progress">In progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Results Count -->
+      <div class="mb-6 flex items-center justify-between">
+
+        <p
+          id="project-count"
+          aria-live="polite"
+          class="font-mono text-sm text-lunar-silver"
+        >
+          Showing {projects.length} of {projects.length} projects
+        </p>
+
+        <button
+          id="reset-filters"
+          type="button"
+          class="cursor-pointer text-sm text-photon-cyan hover:underline"
+        >
+          Reset filters
+        </button>
+
+      </div>
+
+      <!-- Projects -->
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+        {projects.map((project) => (
+          <div
+            data-project
+            data-category={project.category}
+            data-status={project.status}
+            data-search={[
+              project.title,
+              project.description,
+              project.category,
+              ...project.technologies,
+            ].join(" ").toLowerCase()}
+          >
+            <ProjectCard project={project} />
+          </div>
+        ))}
+
+      </div>
+
+      <!-- Empty State -->
+      <div
+        id="empty-state"
+        hidden
+        class="rounded-xl border border-dashed border-white/10 px-6 py-20 text-center"
+      >
+        <h2 class="mb-3 text-2xl">No projects found</h2>
+
+        <p class="text-lunar-silver">
+          Try adjusting your search or filters.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+</BaseLayout>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>(
+    "#project-search"
+  )!;
+
+  const category = document.querySelector<HTMLSelectElement>(
+    "#category-filter"
+  )!;
+
+  const status = document.querySelector<HTMLSelectElement>(
+    "#status-filter"
+  )!;
+
+  const cards = document.querySelectorAll<HTMLElement>(
+    "[data-project]"
+  );
+
+  const count = document.getElementById("project-count")!;
+  const emptyState = document.getElementById("empty-state")!;
+  const reset = document.getElementById("reset-filters")!;
+
+  function filterProjects() {
+    const query = search.value.trim().toLowerCase();
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const matchesSearch =
+        card.dataset.search?.includes(query) ?? false;
+
+      const matchesCategory =
+        category.value === "all" ||
+        card.dataset.category === category.value;
+
+      const matchesStatus =
+        status.value === "all" ||
+        card.dataset.status === status.value;
+
+      const matches =
+        matchesSearch && matchesCategory && matchesStatus;
+
+      card.hidden = !matches;
+
+      if (matches) visible++;
+    });
+
+    count.textContent =
+      `Showing ${visible} of ${cards.length} projects`;
+
+    emptyState.hidden = visible !== 0;
+  }
+
+  search.addEventListener("input", filterProjects);
+  category.addEventListener("change", filterProjects);
+  status.addEventListener("change", filterProjects);
+
+  reset.addEventListener("click", () => {
+    search.value = "";
+    category.value = "all";
+    status.value = "all";
+
+    filterProjects();
+  });
+</script>

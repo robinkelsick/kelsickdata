@@ -1,0 +1,54 @@
+---
+import ProjectCard from "./ProjectCard.astro";
+import { projects } from "../data/projects";
+
+const featuredProjects = projects
+  .filter((project) => project.featured)
+  .slice(0, 3);
+---
+
+<section
+  id="featured-projects"
+  class="border-t border-white/5 px-6 py-24"
+>
+  <div class="mx-auto max-w-7xl">
+
+    <!-- Section Heading -->
+    <div class="mb-12">
+
+      <p class="mb-4 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+        01 / Selected Work
+      </p>
+
+      <h2 class="mb-4 text-4xl tracking-tight sm:text-5xl">
+        Featured
+        <span class="text-cosmic-gradient">Projects</span>
+      </h2>
+
+      <p class="max-w-xl text-lg text-lunar-silver">
+        Turning curiosity into solutions, one project at a time.
+      </p>
+
+    </div>
+
+    <!-- Project Grid -->
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+      {featuredProjects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+
+    </div>
+
+    <!-- View All -->
+    <div class="mt-12 text-center">
+      <a
+        href="/projects"
+        class="inline-flex rounded-lg border border-white/20 px-8 py-3 font-semibold transition-colors hover:border-photon-cyan hover:text-photon-cyan"
+      >
+        View All Projects →
+      </a>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,64 @@
+---
+import SkillCard from "./SkillCard.astro";
+import { skillCategories } from "../data/skills";
+import CertificateCard from "../components/CertificateCard.astro";
+import { certificates } from "../data/certificates";
+---
+
+<section
+  id="skills"
+  class="relative overflow-hidden border-t border-white/5 bg-nebula-navy/10 px-6 py-24"
+>
+
+  <!-- Background Glow -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -left-48 top-1/2 h-96 w-96 rounded-full bg-cosmic-violet/10 blur-[120px]"
+  ></div>
+
+  <div class="relative mx-auto max-w-7xl">
+
+    <!-- Section Heading -->
+    <div class="mb-12">
+      <p class="mb-4 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+        02 / Technical Toolkit
+      </p>
+
+      <h2 class="mb-4 text-4xl tracking-tight sm:text-5xl">
+        Skills &
+        <span class="text-cosmic-gradient">Technology</span>
+      </h2>
+
+      <p class="max-w-xl text-lg text-lunar-silver">
+        The tools and technologies behind my work.
+        Always learning, always building.
+      </p>
+    </div>
+
+    <!-- Skills Grid -->
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+      {skillCategories.map((category) => (
+        <SkillCard category={category} />
+      ))}
+
+    </div>
+
+    <!-- Education & Certifications -->
+    <div class="mt-12">
+
+      <h3 class="mb-6 text-2xl">
+        Education & Certifications
+      </h3>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {certificates.map((certificate) => (
+          <CertificateCard certificate={certificate} />
+        ))}
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

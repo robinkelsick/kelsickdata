@@ -1,0 +1,96 @@
+<section class="relative isolate flex min-h-[80vh] items-center justify-center overflow-hidden px-6 py-24">
+  <!-- Cosmic Background -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-orbital-blue/20 blur-[120px]"></div>
+
+    <div class="absolute -right-40 top-0 h-[500px] w-[500px] rounded-full bg-cosmic-violet/20 blur-[140px]"></div>
+
+    <div class="star-field absolute inset-0 opacity-30"></div>
+    <!-- Orbital Rings -->
+    <div class="orbital-system absolute right-[-180px] top-1/2">
+      <div class="orbital-ring ring-one"></div>
+      <div class="orbital-ring ring-two"></div>
+      <div class="orbital-ring ring-three"></div>
+    </div>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="mx-auto max-w-4xl text-center">
+    <!-- Eyebrow -->
+    <div class="mb-8 inline-flex items-center gap-2 rounded-full border border-photon-cyan/20 bg-photon-cyan/5 px-4 py-2">
+      <span class="h-2 w-2 animate-pulse rounded-full bg-photon-cyan"></span>
+
+      <span class="font-mono text-xs uppercase tracking-widest text-photon-cyan">
+        Data · Technology · Curiosity
+      </span>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="mb-6 text-6xl leading-tight tracking-tight sm:text-7xl lg:text-9xl">
+      Beyond the
+      <span class="block text-cosmic-gradient">Numbers.</span>
+    </h1>
+
+    <!-- Introduction -->
+    <p class="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-lunar-silver sm:text-xl">
+      I'm Robin Kelsick II, a Google-certified data analyst exploring the
+      intersection of data, technology, and real-world problem solving.
+    </p>
+
+    <!-- Call to Action -->
+    <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a
+        href="/projects"
+        class="w-full rounded-lg bg-cosmic-violet px-8 py-4 font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-orbital-blue hover:shadow-lg hover:shadow-cosmic-violet/25 sm:w-auto"
+      >
+        Explore Projects →
+      </a>
+
+      <a
+        href="/about"
+        class="w-full rounded-lg border border-white/20 bg-white/5 px-8 py-4 font-semibold text-starlight transition-all duration-300 hover:-translate-y-1 hover:border-photon-cyan hover:text-photon-cyan sm:w-auto"
+      >
+        About Me
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .star-field {
+    background-image: radial-gradient(circle, #94a3b8 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(ellipse at center, black 10%, transparent 85%);
+  }
+
+  .orbital-system {
+    width: 800px;
+    height: 800px;
+    transform: translateY(-50%) rotate(-25deg);
+    pointer-events: none;
+  }
+
+  .orbital-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(139, 61, 255, 0.25);
+    border-radius: 50%;
+  }
+
+  .ring-one {
+    width: 500px;
+    height: 220px;
+  }
+
+  .ring-two {
+    width: 650px;
+    height: 320px;
+  }
+
+  .ring-three {
+    width: 800px;
+    height: 420px;
+  }
+</style>

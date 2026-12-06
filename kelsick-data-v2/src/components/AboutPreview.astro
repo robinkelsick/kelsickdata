@@ -1,0 +1,111 @@
+---
+import { profile } from "../data/profile";
+---
+
+<section
+  id="about"
+  class="relative overflow-hidden border-t border-white/5 px-6 py-24"
+>
+
+  <!-- Background Glow -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -right-48 top-0 h-[500px] w-[500px] rounded-full bg-orbital-blue/10 blur-[140px]"
+  ></div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
+
+    <!-- Biography -->
+    <div>
+
+      <p class="mb-4 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+        03 / Behind the Data
+      </p>
+
+      <h2 class="mb-8 text-4xl tracking-tight sm:text-5xl lg:text-6xl">
+        Curiosity is my
+        <span class="block text-cosmic-gradient">
+          constant.
+        </span>
+      </h2>
+
+      <div class="space-y-5 text-lg leading-relaxed text-lunar-silver">
+        <p>{profile.introduction}</p>
+        <p>{profile.biography}</p>
+        <p>{profile.philosophy}</p>
+      </div>
+
+      <div class="mt-8">
+        <a
+          href="/about"
+          class="inline-flex rounded-lg bg-cosmic-violet px-6 py-3 font-semibold text-white transition-all hover:-translate-y-1 hover:bg-orbital-blue"
+        >
+          More About Me →
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Personal Interests Panel -->
+    <div class="overflow-hidden rounded-xl border border-white/10 bg-nebula-navy/40 shadow-2xl">
+
+      <!-- Terminal Header -->
+      <div class="flex items-center gap-2 border-b border-white/10 bg-white/5 px-5 py-4">
+
+        <span class="h-3 w-3 rounded-full bg-red-500/80"></span>
+        <span class="h-3 w-3 rounded-full bg-yellow-500/80"></span>
+        <span class="h-3 w-3 rounded-full bg-green-500/80"></span>
+
+        <span class="ml-3 font-mono text-xs text-lunar-silver">
+          personal.exe
+        </span>
+
+      </div>
+
+      <div class="p-6 sm:p-8">
+
+        <p class="mb-6 font-mono text-sm text-photon-cyan">
+          <span class="text-cosmic-violet">$</span>
+          explore --interests
+        </p>
+
+        <div class="space-y-4">
+
+          {profile.interests.map((interest) => (
+            <div class="flex items-center gap-4 rounded-lg border border-white/5 bg-white/5 p-4 transition-colors hover:border-photon-cyan/30">
+
+              <div
+                aria-hidden="true"
+                class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-deep-space text-2xl"
+              >
+                {interest.icon}
+              </div>
+
+              <div>
+                <h3 class="mb-1 font-display text-base">
+                  {interest.title}
+                </h3>
+
+                <p class="text-sm text-lunar-silver">
+                  {interest.description}
+                </p>
+              </div>
+
+            </div>
+          ))}
+
+        </div>
+
+        <div class="mt-6 flex items-center gap-2 font-mono text-xs text-lunar-silver">
+          <span class="text-cosmic-violet">$</span>
+          <span>Always exploring...</span>
+          <span class="h-4 w-2 animate-pulse bg-photon-cyan"></span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
