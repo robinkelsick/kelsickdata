@@ -39,4 +39,34 @@ export const profile = {
       icon: "🎬",
     },
   ],
+
+  journey: [
+  {
+    title: "Curiosity & Technology",
+    period: "The Beginning",
+    description:
+      "A lifelong interest in technology, science, and understanding how complex systems work.",
+  },
+  {
+    title: "Merit America",
+    period: "Professional Development",
+    description:
+      "Completed a data analytics training program focused on analytical thinking, technical skills, and professional development.",
+  },
+  {
+    title: "Google Data Analytics",
+    period: "Certification",
+    description:
+      "Earned the Google Data Analytics Professional Certificate, developing skills in data preparation, analysis, and visualization.",
+  },
+  {
+    title: "Kelsick Data",
+    period: "Present",
+    description:
+      "Building a collection of projects that combine data analytics, web development, and practical problem-solving.",
+  },
+  ],
+
+  careerGoal:
+  "My goal is to build a career in data analytics while continuing to develop my skills in software development and technology. I want to create solutions that make information more accessible, improve processes, and support better decisions.",
 };
