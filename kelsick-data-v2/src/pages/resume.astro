@@ -1,0 +1,309 @@
+---
+import BaseLayout from "../components/layouts/BaseLayout.astro";
+import ExperienceCard from "../components/ExperienceCard.astro";
+import CertificateCard from "../components/CertificateCard.astro";
+import { resume } from "../data/resume";
+
+const relevantCount = resume.experience.filter(
+  (experience) => experience.relevant,
+).length;
+---
+
+<BaseLayout
+  title="Résumé"
+  description="Explore my professional experience, technical skills, education, and certifications."
+>
+  <!-- Page Header -->
+  <section class="relative overflow-hidden border-b border-white/5 px-6 py-24">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-cosmic-violet/15 blur-[120px]"
+    ></div>
+
+    <div class="relative mx-auto max-w-7xl">
+      <p class="mb-4 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+        Résumé / Professional Profile
+      </p>
+
+      <h1 class="mb-4 text-5xl tracking-tight sm:text-7xl">{resume.name}</h1>
+
+      <p class="mb-4 text-2xl font-medium text-cosmic-gradient">
+        {resume.title}
+      </p>
+
+      <p class="mb-8 text-lunar-silver">{resume.location}</p>
+
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/resume.pdf"
+          download="Robin_Kelsick_Resume.pdf"
+          class="inline-flex items-center gap-2 rounded-lg bg-cosmic-violet px-6 py-3 font-semibold text-white transition-colors hover:bg-orbital-blue"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Download PDF
+        </a>
+
+        <a
+          href="/contact"
+          class="rounded-lg border border-white/15 px-6 py-3 font-semibold transition-colors hover:border-photon-cyan"
+        >
+          Contact Me
+        </a>
+      </div>
+
+      <p class="mt-3 text-xs text-lunar-silver">
+        PDF format · Complete employment history
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="px-6 py-16">
+    <div class="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <!-- Main Column -->
+      <div class="min-w-0 space-y-16">
+        <!-- Professional Summary -->
+        <section>
+          <p class="mb-3 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+            01 / Overview
+          </p>
+
+          <h2 class="mb-5 text-3xl">Professional Summary</h2>
+
+          <p class="text-lg leading-relaxed text-lunar-silver">
+            {resume.summary}
+          </p>
+        </section>
+
+        <!-- Professional Experience -->
+        <section>
+          <p class="mb-3 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+            02 / Career History
+          </p>
+
+          <h2 class="mb-6 text-3xl">Professional Experience</h2>
+
+          <!-- Experience Filters -->
+          <div class="mb-4 flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-filter="relevant"
+              aria-pressed="true"
+              class="experience-filter"
+            >
+              Relevant Experience
+            </button>
+
+            <button
+              type="button"
+              data-filter="all"
+              aria-pressed="false"
+              class="experience-filter"
+            >
+              All Experience
+            </button>
+          </div>
+
+          <p
+            id="experience-count"
+            aria-live="polite"
+            class="mb-6 font-mono text-xs text-lunar-silver"
+          >
+            Showing {relevantCount} of {resume.experience.length} positions
+          </p>
+
+          <div class="space-y-5">
+            {resume.experience.map((experience) => (
+              <ExperienceCard experience={experience} />
+            ))}
+          </div>
+        </section>
+
+        <!-- Education -->
+        <section>
+          <p class="mb-3 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+            03 / Academic Background
+          </p>
+
+          <h2 class="mb-6 text-3xl">Education</h2>
+
+          <div class="space-y-4">
+            {resume.education.map((education) => (
+              <article class="rounded-xl border border-white/10 bg-nebula-navy/30 p-6">
+                <h3 class="mb-2 text-xl">{education.institution}</h3>
+
+                <p class="mb-3 text-sm text-photon-cyan">{education.program}</p>
+
+                <p class="text-sm leading-relaxed text-lunar-silver">
+                  {education.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <!-- Certifications -->
+        <section>
+          <p class="mb-3 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+            04 / Credentials
+          </p>
+
+          <h2 class="mb-6 text-3xl">Certifications</h2>
+
+          <div class="space-y-4">
+            {resume.certifications.map((certificate) => (
+              <CertificateCard certificate={certificate} />
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="min-w-0 space-y-6 lg:sticky lg:top-28">
+        <!-- Core Skills -->
+        <div class="rounded-xl border border-white/10 bg-nebula-navy/30 p-6">
+          <p class="mb-3 font-mono text-xs uppercase tracking-widest text-photon-cyan">
+            Competencies
+          </p>
+
+          <h2 class="mb-5 text-xl">Core Skills</h2>
+
+          <div class="space-y-3">
+            {resume.skills.map((skill) => (
+              <div class="flex items-center gap-3 rounded-lg border border-white/5 bg-deep-space/50 p-3">
+                <span
+                  aria-hidden="true"
+                  class="h-2 w-2 shrink-0 rounded-full bg-photon-cyan"
+                ></span>
+
+                <span class="text-sm">{skill}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Professional Links -->
+        <div class="rounded-xl border border-white/10 bg-nebula-navy/30 p-6">
+          <h2 class="mb-5 text-xl">Professional Links</h2>
+
+          <div class="space-y-4">
+            {resume.email && (
+              <a
+                href={`mailto:${resume.email}`}
+                class="block break-all text-sm text-lunar-silver transition-colors hover:text-photon-cyan"
+              >
+                Email ↗
+              </a>
+            )}
+
+            {resume.linkedin && (
+              <a
+                href={resume.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block text-sm text-lunar-silver transition-colors hover:text-photon-cyan"
+              >
+                LinkedIn ↗
+              </a>
+            )}
+
+            {resume.github && (
+              <a
+                href={resume.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block text-sm text-lunar-silver transition-colors hover:text-photon-cyan"
+              >
+                GitHub ↗
+              </a>
+            )}
+
+            <a
+              href="/projects"
+              class="block text-sm text-lunar-silver transition-colors hover:text-photon-cyan"
+            >
+              Portfolio Projects →
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .experience-filter {
+    padding: 0.625rem 1rem;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 0.5rem;
+    color: var(--color-lunar-silver);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 150ms ease;
+  }
+
+  .experience-filter:hover {
+    border-color: var(--color-photon-cyan);
+  }
+
+  .experience-filter[aria-pressed="true"] {
+    color: var(--color-photon-cyan);
+    border-color: var(--color-photon-cyan);
+    background: rgb(34 211 238 / 0.1);
+  }
+</style>
+
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+
+  const experiences =
+    document.querySelectorAll<HTMLElement>("[data-experience]");
+
+  const count = document.getElementById("experience-count");
+
+  function filterExperience(filter: string) {
+    let visible = 0;
+
+    experiences.forEach((experience) => {
+      const show = filter === "all" || experience.dataset.relevant === "true";
+
+      experience.hidden = !show;
+
+      if (show) visible++;
+    });
+
+    filters.forEach((button) => {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.filter === filter),
+      );
+    });
+
+    if (count) {
+      count.textContent = `Showing ${visible} of ${experiences.length} positions`;
+    }
+  }
+
+  filters.forEach((button) => {
+    button.addEventListener("click", () => {
+      filterExperience(button.dataset.filter ?? "all");
+    });
+  });
+
+  filterExperience("relevant");
+</script>
