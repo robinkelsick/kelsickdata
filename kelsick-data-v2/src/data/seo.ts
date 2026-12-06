@@ -12,9 +12,9 @@ export const seo = {
     "Robin Kelsick II | Data Analyst & Technology Portfolio",
 
   description:
-    "Explore the professional portfolio of Robin Kelsick II, a Google-certified data analyst focused on data analytics, technology, process improvement, and real-world problem-solving.",
+    "Explore Robin Kelsick II's portfolio in data analytics, technology, process improvement, and real-world problem-solving.",
 
-  image: "/branding/social-preview.png",
+  image: "/branding/social-preview.jpg",
 
   imageAlt:
     "Kelsick Data - Data, Technology, and Curiosity",
